@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XeroxHub – Digital Xerox & Printing Services</title>
+  <meta name="description" content="Fast, reliable, and professional digital Xerox, document printing, scanning, lamination, and spiral binding services.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Core & Responsive Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       Site Navigation Bar
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" id="brandLogo">
+        <div class="brand-icon-box">
+          <i class="fa-solid fa-copy"></i>
+        </div>
+        <div>Xerox<span class="accent">Hub</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="order.html" class="nav-link">Order Online</a></li>
+          <li><a href="track-order.html" class="nav-link">Track Order</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="admin.html" class="nav-link"><i class="fa-solid fa-user-shield"></i> Admin</a></li>
+          <li class="mobile-action-btn">
+            <a href="order.html" class="btn btn-primary btn-block">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload Document
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="order.html" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Order Now
+        </a>
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Hero Section
+       ========================================================================= -->
+  <section class="hero-section scanner-container">
+    <div class="scanner-laser-beam"></div>
+    <div class="hero-overlay"></div>
+    <canvas id="heroCanvas"></canvas>
+
+    <div class="container hero-content">
+      <div class="hero-badge-group">
+        <span class="hero-badge-dot"></span>
+        <span>Next-Gen High-Speed Production Copying</span>
+      </div>
+
+      <h1 class="hero-title">Your Complete Digital Xerox & Printing Solution</h1>
+      <p class="hero-subtitle">Fast. Reliable. Professional.</p>
+      
+      <p class="hero-desc">
+        Print, Xerox, scan, copy and manage your documents easily with our fast and reliable digital services.
+        Enjoy studio-quality resolution, automated double-sided printing, and doorstep delivery.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#servicesSection" class="btn btn-primary btn-lg" id="exploreServicesBtn">
+          <i class="fa-solid fa-compass"></i> Explore Services
+        </a>
+        <a href="order.html" class="btn btn-outline-white btn-lg" id="uploadDocumentBtn">
+          <i class="fa-solid fa-file-arrow-up"></i> Upload Document
+        </a>
+      </div>
+
+      <div class="hero-status-strip">
+        <div class="status-pill">
+          <div class="status-pill-icon"><i class="fa-solid fa-store"></i></div>
+          <span><strong>Open Today:</strong> 8:00 AM – 9:00 PM</span>
+        </div>
+        <div class="status-pill">
+          <div class="status-pill-icon"><i class="fa-solid fa-bolt"></i></div>
+          <span><strong>Fast Service:</strong> 15-Min Turnaround</span>
+        </div>
+        <div class="status-pill">
+          <div class="status-pill-icon"><i class="fa-solid fa-award"></i></div>
+          <span><strong>High Quality:</strong> 1200 DPI Laser Output</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Services Section (8 Core Services Cards)
+       ========================================================================= -->
+  <section class="section" id="servicesSection">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-tag"><i class="fa-solid fa-sliders"></i> Tailored Solutions</div>
+        <h2 class="section-title">Choose Your Service</h2>
+        <p class="section-subtitle">Select a service to start your custom printing order or calculate pricing in real time.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1: Xerox / Photocopy -->
+        <div class="service-card animate-on-scroll stagger-1" id="cardXerox">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-copy"></i>
+          </div>
+          <h3 class="service-title">Xerox / Photocopy</h3>
+          <p class="service-desc">Get high-quality black & white or color photocopies quickly with sharp text and deep contrasts.</p>
+          <div class="service-meta">
+            <span class="service-price">From ₹2.00 / page</span>
+            <span class="service-time"><i class="fa-regular fa-clock"></i> 10 mins</span>
+          </div>
+          <a href="order.html?service=xerox" class="btn btn-secondary btn-block">
+            Select Service <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Service 2: Document Printing -->
+        <div class="service-card animate-on-scroll stagger-2" id="cardPrinting">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-print"></i>
+          </div>
+          <h3 class="service-title">Document Printing</h3>
+          <p class="service-desc">Print your documents in high-quality black & white or color from PDF, DOCX, and PPT files.</p>
+          <div class="service-meta">
+            <span class="service-price">From ₹2.00 / page</span>
+            <span class="service-time"><i class="fa-regular fa-clock"></i> 15 mins</span>
+          </div>
+          <a href="order.html?service=printing" class="btn btn-secondary btn-block">
+            Select Service <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Service 3: Document Scanning -->
+        <div class="service-card animate-on-scroll stagger-3" id="cardScanning">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-file-image"></i>
+          </div>
+          <h3 class="service-title">Document Scanning</h3>
+          <p class="service-desc">Convert your physical documents, certificates, and diagrams into crystal clear searchable digital files.</p>
+          <div class="service-meta">
+            <span class="service-price">From ₹5.00 / page</span>
+            <span class="service-time"><i class="fa-regular fa-clock"></i> 5 mins</span>
+          </div>
+          <a href="order.html?service=scanning" class="btn btn-secondary btn-block">
+            Select Service <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Service 4: Color Printing -->
+        <div class="service-card animate-on-scroll stagger-4" id="cardColorPrinting">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h3 class="service-title">Color Printing</h3>
+          <p class="service-desc">Professional color printing for documents, flyers, brochures, presentation decks, and college projects.</p>
+          <div class="service-meta">
+            <span class="service-price">From ₹10.00 / page</span>
+            <span class="service-time"><i class="fa-regular fa-clock"></i> 15 mins</span>
+          </div>
+          <a href="order.html?service=color-printing" class="btn btn-secondary btn-block">
+            Select Service <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Service 5: Photo Printing -->
+        <div class="service-card animate-on-scroll stagger-5" id="cardPhotoPrinting">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-image"></i>
+          </div>
+          <h3 class="service-title">Photo Printing</h3>
+          <p class="service-desc">Print high-quality photos on premium glossy photo paper in passport, 4x6, 5x7, and A4 sizes.</p>
+          <div class="service-meta">
+            <span class="service-price">From ₹15.00 / photo</span>
+            <span class="service-time"><i class="fa-regular fa-clock"></i> 20 mins</span>
+          </div>
+          <a href="order.html?service=photo-printing" class="btn btn-secondary btn-block">
+            Select Service <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Service 6: Lamination -->
+        <div class="service-card animate-on-scroll stagger-6" id="cardLamination">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-id-card"></i>
+          </div>
+          <h3 class="service-title">Lamination</h3>
+          <p class="service-desc">Protect certificates, diplomas, ID cards, badges, and important records with durable waterproof pouches.</p>
+          <div class="service-meta">
+            <span class="service-price">From ₹20.00</span>
+            <span class="service-time"><i class="fa-regular fa-clock"></i> 10 mins</span>
+          </div>
+          <a href="order.html?service=lamination" class="btn btn-secondary btn-block">
+            Select Service <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Service 7: Spiral Binding -->
+        <div class="service-card animate-on-scroll stagger-7" id="cardSpiralBinding">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-book"></i>
+          </div>
+          <h3 class="service-title">Spiral Binding</h3>
+          <p class="service-desc">Professional spiral & thermal binding with transparent sheets and protective back covers for thesis and reports.</p>
+          <div class="service-meta">
+            <span class="service-price">From ₹30.00</span>
+            <span class="service-time"><i class="fa-regular fa-clock"></i> 15 mins</span>
+          </div>
+          <a href="order.html?service=spiral-binding" class="btn btn-secondary btn-block">
+            Select Service <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Service 8: Document Upload -->
+        <div class="service-card animate-on-scroll stagger-8" id="cardUpload">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <h3 class="service-title">Upload Document</h3>
+          <p class="service-desc">Upload your document directly and prepare your printing order online without waiting in queue.</p>
+          <div class="service-meta">
+            <span class="service-price">Instant Quote</span>
+            <span class="service-time"><i class="fa-solid fa-shield-halved"></i> 100% Secure</span>
+          </div>
+          <a href="order.html?service=upload" class="btn btn-primary btn-block">
+            Upload Now <i class="fa-solid fa-arrow-up-from-bracket"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       How It Works Section
+       ========================================================================= -->
+  <section class="section" style="background: #FFFFFF; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-tag"><i class="fa-solid fa-list-check"></i> 3 Simple Steps</div>
+        <h2 class="section-title">How XeroxHub Works</h2>
+        <p class="section-subtitle">Skip the counter rush. Order your prints online in three effortless steps.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box animate-on-scroll stagger-1">
+          <div class="feature-icon-circle"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
+          <h3 class="feature-title">1. Upload Files</h3>
+          <p class="feature-text">Drag and drop your PDF, Word, or presentation files securely using our instant preview uploader.</p>
+        </div>
+
+        <div class="feature-box animate-on-scroll stagger-2">
+          <div class="feature-icon-circle"><i class="fa-solid fa-gear"></i></div>
+          <h3 class="feature-title">2. Choose Options</h3>
+          <p class="feature-text">Select B&W or Color, paper size, double-sided printing, lamination, or spiral binding with live price updates.</p>
+        </div>
+
+        <div class="feature-box animate-on-scroll stagger-3">
+          <div class="feature-icon-circle"><i class="fa-solid fa-truck-fast"></i></div>
+          <h3 class="feature-title">3. Collect or Deliver</h3>
+          <p class="feature-text">Track your order in real time. Pick up your neatly packed documents at our counter or get doorstep delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Call To Action Banner
+       ========================================================================= -->
+  <section class="section">
+    <div class="container">
+      <div class="animate-on-scroll zoom-in" style="background: var(--primary-gradient); border-radius: var(--radius-xl); padding: 4rem 2.5rem; text-align: center; color: #FFFFFF; box-shadow: var(--glass-shadow-lg);">
+        <h2 style="font-size: 2.4rem; margin-bottom: 1rem; color: #FFFFFF;">Need Urgent Bulk Prints or Thesis Binding?</h2>
+        <p style="font-size: 1.15rem; max-width: 680px; margin: 0 auto 2.5rem auto; color: #E0E7FF;">
+          We handle college project submissions, corporate handbooks, blueprints, and legal contracts with strict confidentiality and priority turnaround.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="order.html" class="btn btn-secondary btn-lg" style="background: #FFFFFF; color: var(--primary); font-weight: 700;">
+            Start Printing Order
+          </a>
+          <a href="track-order.html" class="btn btn-outline-white btn-lg">
+            Track Existing Order
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Site Footer
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo">
+            <div class="brand-icon-box"><i class="fa-solid fa-copy"></i></div>
+            <span>Xerox<span style="color: var(--accent);">Hub</span></span>
+          </a>
+          <p class="footer-tagline">
+            Fast • Reliable • Professional<br>
+            Your premier neighborhood hub for high-speed digital xerox, precision laser printing, scanning, and binding.
+          </p>
+          <div class="footer-social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services Catalog</a></li>
+            <li><a href="order.html">Place Order</a></li>
+            <li><a href="track-order.html">Track Order</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="order.html?service=xerox">Xerox & Photocopy</a></li>
+            <li><a href="order.html?service=printing">Document Laser Print</a></li>
+            <li><a href="order.html?service=color-printing">Color Printing</a></li>
+            <li><a href="order.html?service=scanning">High-Res Scanning</a></li>
+            <li><a href="order.html?service=lamination">Glossy Lamination</a></li>
+            <li><a href="order.html?service=spiral-binding">Spiral & Hard Binding</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Store Hours</h4>
+          <ul class="footer-links" style="color: #CBD5E1; font-size: 0.9rem;">
+            <li style="margin-bottom: 0.5rem;"><strong style="color: #FFFFFF;">Mon – Sat:</strong><br>8:00 AM – 9:00 PM</li>
+            <li style="margin-bottom: 0.5rem;"><strong style="color: #FFFFFF;">Sunday:</strong><br>9:00 AM – 6:00 PM</li>
+            <li><strong style="color: #FFFFFF;">Support:</strong><br>+91 98765 43210</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 XeroxHub. All Rights Reserved.</p>
+        <p>Built for digital photocopy, high-speed laser printing and finishing.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>

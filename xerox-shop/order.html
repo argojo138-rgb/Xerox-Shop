@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Online & Live Price Calculator – XeroxHub</title>
+  <meta name="description" content="Upload your document, customize printing options, calculate dynamic pricing, and place your order online.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box"><i class="fa-solid fa-copy"></i></div>
+        <div>Xerox<span class="accent">Hub</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="order.html" class="nav-link active">Order Online</a></li>
+          <li><a href="track-order.html" class="nav-link">Track Order</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="admin.html" class="nav-link"><i class="fa-solid fa-user-shield"></i> Admin</a></li>
+          <li class="mobile-action-btn">
+            <a href="track-order.html" class="btn btn-secondary btn-block">
+              <i class="fa-solid fa-magnifying-glass"></i> Track Order
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="track-order.html" class="btn btn-secondary btn-sm">
+          <i class="fa-solid fa-location-crosshairs"></i> Track Order
+        </a>
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header Banner with Background Image -->
+  <section class="section" style="position: relative; background-image: url('assets/images/order-banner.jpg'); background-size: cover; background-position: center; color: #FFFFFF; padding: 4.5rem 0; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.78) 50%, rgba(30, 41, 59, 0.86) 100%); backdrop-filter: blur(2px);"></div>
+    <div class="container text-center" style="position: relative; z-index: 2; text-align: center;">
+      <div class="section-tag" style="background: rgba(37, 99, 235, 0.3); color: #93C5FD; border: 1px solid rgba(255, 255, 255, 0.2);">
+        <i class="fa-solid fa-calculator"></i> Real-Time Quote
+      </div>
+      <h1 style="color: #FFFFFF; font-size: 2.85rem; margin-bottom: 0.75rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Digital Xerox & Printing Order Wizard</h1>
+      <p style="color: #E2E8F0; max-width: 650px; margin: 0 auto; font-size: 1.15rem; text-shadow: 0 1px 4px rgba(0,0,0,0.4);">
+        Upload your file, configure paper specifications and finishing, preview dynamic pricing, and place your order in seconds.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Order Flow Section -->
+  <section class="section">
+    <div class="container">
+      <form id="orderForm" novalidate>
+        <div class="order-layout">
+          
+          <!-- Left Column: Wizard Steps -->
+          <div class="order-wizard-card">
+            
+            <!-- Step 1: Service & Document Upload -->
+            <div class="order-step">
+              <h2 class="step-title">
+                <span class="step-num">1</span>
+                <span>Select Service & Upload Document</span>
+              </h2>
+
+              <div class="form-group">
+                <label for="serviceSelect" class="form-label">Choose Service</label>
+                <select id="serviceSelect" class="form-control">
+                  <option value="Xerox / Photocopy">Xerox / Photocopy</option>
+                  <option value="Document Printing">Document Printing</option>
+                  <option value="Color Printing">Color Printing</option>
+                  <option value="Document Scanning">Document Scanning</option>
+                  <option value="Photo Printing">Photo Printing</option>
+                  <option value="Lamination">Lamination</option>
+                  <option value="Spiral Binding">Spiral Binding</option>
+                  <option value="Document Upload">Document Upload</option>
+                </select>
+              </div>
+
+              <!-- Drag & Drop Upload Zone -->
+              <div class="form-group">
+                <label class="form-label">Upload Your Document <span style="color: var(--danger);">*</span></label>
+                <div class="dropzone scanner-container" id="uploadDropzone">
+                  <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.ppt,.pptx">
+                  <i class="fa-solid fa-cloud-arrow-up dropzone-icon"></i>
+                  <div class="dropzone-text">Drag & Drop Your Document Here</div>
+                  <div class="dropzone-hint">or <strong style="color: var(--primary);">Browse Files</strong> from your device</div>
+                  <div class="dropzone-hint" style="margin-top: 0.5rem; font-size: 0.8rem; color: #94A3B8;">
+                    Supported formats: PDF, DOC, DOCX, JPG, PNG, PPT, PPTX (Max 50MB)
+                  </div>
+                </div>
+
+                <!-- Animated Upload Status Card -->
+                <div class="upload-status-card" id="uploadStatusCard">
+                  <div class="file-info-header">
+                    <div class="file-meta-tag">
+                      <i class="fa-solid fa-file-pdf file-meta-icon" id="fileIcon"></i>
+                      <div>
+                        <div class="file-name" id="uploadFileName">document.pdf</div>
+                        <div class="file-size" id="uploadFileSize">0 KB • Uploading...</div>
+                      </div>
+                    </div>
+                    <button type="button" class="remove-file-btn" id="removeFileBtn" title="Remove Document">
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                  </div>
+                  <div class="progress-container">
+                    <div class="progress-bar" id="uploadProgressBar"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Printing & Finishing Options -->
+            <div class="order-step">
+              <h2 class="step-title">
+                <span class="step-num">2</span>
+                <span>Printing & Paper Options</span>
+              </h2>
+
+              <div class="options-grid">
+                <!-- Print Type -->
+                <div class="form-group">
+                  <label class="form-label">Print Mode</label>
+                  <div class="radio-pill-group">
+                    <label class="radio-card">
+                      <input type="radio" name="printType" value="bw" checked>
+                      <div class="radio-custom">
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+                        <span>Black & White</span>
+                        <small style="color: var(--text-muted); font-size: 0.75rem;">₹2 / single</small>
+                      </div>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="printType" value="color">
+                      <div class="radio-custom">
+                        <i class="fa-solid fa-palette"></i>
+                        <span>Color Print</span>
+                        <small style="color: var(--text-muted); font-size: 0.75rem;">₹10 / single</small>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Sides -->
+                <div class="form-group">
+                  <label class="form-label">Print Sides</label>
+                  <div class="radio-pill-group">
+                    <label class="radio-card">
+                      <input type="radio" name="sides" value="single" checked>
+                      <div class="radio-custom">
+                        <i class="fa-regular fa-file"></i>
+                        <span>Single Side</span>
+                      </div>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="sides" value="double">
+                      <div class="radio-custom">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>Double Sided</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="options-grid" style="margin-top: 1rem;">
+                <!-- Paper Size -->
+                <div class="form-group">
+                  <label for="paperSizeSelect" class="form-label">Paper Size</label>
+                  <select id="paperSizeSelect" class="form-control">
+                    <option value="A4" selected>A4 (Standard 210 x 297 mm)</option>
+                    <option value="A3">A3 (Large 297 x 420 mm)</option>
+                    <option value="A5">A5 (Mini Booklet 148 x 210 mm)</option>
+                    <option value="Legal">Legal (8.5 x 14 in)</option>
+                    <option value="Letter">Letter (8.5 x 11 in)</option>
+                  </select>
+                </div>
+
+                <!-- Copies -->
+                <div class="form-group">
+                  <label for="copiesInput" class="form-label">Number of Copies / Sets</label>
+                  <input type="number" id="copiesInput" class="form-control" value="1" min="1" max="1000">
+                </div>
+              </div>
+
+              <!-- Page Selection (All vs Custom) -->
+              <div class="form-group" style="margin-top: 1rem;">
+                <label class="form-label">Page Selection</label>
+                <div class="radio-pill-group" style="grid-template-columns: 1fr 1fr; margin-bottom: 0.75rem;">
+                  <label class="radio-card">
+                    <input type="radio" name="pageSelection" value="all" checked>
+                    <div class="radio-custom">
+                      <i class="fa-solid fa-copy"></i>
+                      <span>All Pages in Document</span>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="pageSelection" value="custom">
+                    <div class="radio-custom">
+                      <i class="fa-solid fa-list-ol"></i>
+                      <span>Custom Page Range</span>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Custom Range Input Box -->
+                <div id="customPagesInputGroup" style="display: none; background: #F8FAFC; padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                  <label for="customPagesInput" class="form-label" style="font-size: 0.85rem;">
+                    Enter Page Numbers / Ranges
+                  </label>
+                  <input type="text" id="customPagesInput" class="form-control" placeholder="e.g. 1-5, 8, 10-12">
+                  <small style="color: var(--text-muted); font-size: 0.8rem; display: block; margin-top: 0.4rem;">
+                    Separate distinct pages with commas, and ranges with a hyphen.
+                  </small>
+                </div>
+              </div>
+
+              <!-- Finishing Addon -->
+              <div class="form-group" style="margin-top: 1rem;">
+                <label for="addonFinishing" class="form-label">Finishing & Binding (Optional)</label>
+                <select id="addonFinishing" class="form-control">
+                  <option value="none" selected>No Finishing (Loose Sheets / Stapled)</option>
+                  <option value="lamination">Thermal Lamination (+₹20 / A4)</option>
+                  <option value="spiral">Spiral Binding with Clear Cover (+₹30 / book)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Step 3: Customer Details & Pickup / Delivery -->
+            <div class="order-step">
+              <h2 class="step-title">
+                <span class="step-num">3</span>
+                <span>Customer & Delivery Details</span>
+              </h2>
+
+              <div class="options-grid">
+                <div class="form-group">
+                  <label for="customerName" class="form-label">Full Name <span style="color: var(--danger);">*</span></label>
+                  <input type="text" id="customerName" class="form-control" placeholder="e.g. Rahul Sharma" required>
+                </div>
+                <div class="form-group">
+                  <label for="customerPhone" class="form-label">Mobile Number <span style="color: var(--danger);">*</span></label>
+                  <input type="tel" id="customerPhone" class="form-control" placeholder="e.g. +91 98765 43210" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="customerEmail" class="form-label">Email Address <span style="color: var(--danger);">*</span></label>
+                <input type="email" id="customerEmail" class="form-control" placeholder="e.g. rahul@example.com" required>
+              </div>
+
+              <!-- Delivery Option Radios -->
+              <div class="form-group" style="margin-top: 1.25rem;">
+                <label class="form-label">Fulfillment Option</label>
+                <div class="radio-pill-group">
+                  <label class="radio-card">
+                    <input type="radio" name="deliveryType" value="shop_pickup" checked>
+                    <div class="radio-custom">
+                      <i class="fa-solid fa-store"></i>
+                      <span>Shop Pickup</span>
+                      <small style="color: var(--success); font-weight: 700;">FREE</small>
+                    </div>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="deliveryType" value="home_delivery">
+                    <div class="radio-custom">
+                      <i class="fa-solid fa-motorcycle"></i>
+                      <span>Home Delivery</span>
+                      <small style="color: var(--primary); font-weight: 700;">+₹40.00</small>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Conditional Delivery Address Fields -->
+              <div id="homeDeliveryFields" style="display: none; background: #F8FAFC; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1.25rem;">
+                <div class="form-group">
+                  <label for="customerAddress" class="form-label">Street Address / House No.</label>
+                  <input type="text" id="customerAddress" class="form-control" placeholder="Flat No, Building, Street">
+                </div>
+                <div class="options-grid">
+                  <div class="form-group">
+                    <label for="customerCity" class="form-label">City</label>
+                    <input type="text" id="customerCity" class="form-control" placeholder="City name">
+                  </div>
+                  <div class="form-group">
+                    <label for="customerPincode" class="form-label">Pincode</label>
+                    <input type="text" id="customerPincode" class="form-control" placeholder="e.g. 600001">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="instructions" class="form-label">Special Instructions (Optional)</label>
+                <textarea id="instructions" class="form-control" rows="3" placeholder="e.g. Staple top-left, punch 2-holes, use glossy paper for first sheet..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitOrderBtn" style="margin-top: 1.5rem;">
+                <i class="fa-solid fa-check-circle"></i> Place Printing Order
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Sticky Order Summary Card -->
+          <aside>
+            <div class="order-summary-sidebar">
+              <h3 class="summary-title">
+                <span>Order Summary</span>
+                <i class="fa-solid fa-receipt" style="color: var(--primary); font-size: 1.15rem;"></i>
+              </h3>
+
+              <ul class="summary-list">
+                <li class="summary-item">
+                  <span class="summary-label">Service:</span>
+                  <span class="summary-value" id="summaryService">Xerox / Photocopy</span>
+                </li>
+                <li class="summary-item">
+                  <span class="summary-label">Uploaded File:</span>
+                  <span class="summary-value" id="summaryFile" style="max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">None</span>
+                </li>
+                <li class="summary-item">
+                  <span class="summary-label">Print Mode:</span>
+                  <span class="summary-value" id="summaryPrint">Black & White</span>
+                </li>
+                <li class="summary-item">
+                  <span class="summary-label">Paper Size:</span>
+                  <span class="summary-value" id="summaryPaper">A4</span>
+                </li>
+                <li class="summary-item">
+                  <span class="summary-label">Copies:</span>
+                  <span class="summary-value" id="summaryCopies">1 copy</span>
+                </li>
+                <li class="summary-item">
+                  <span class="summary-label">Print Sides:</span>
+                  <span class="summary-value" id="summarySides">Single Side</span>
+                </li>
+                <li class="summary-item">
+                  <span class="summary-label">Calculated Pages:</span>
+                  <span class="summary-value" id="summaryPages">1 page</span>
+                </li>
+                <li class="summary-item">
+                  <span class="summary-label">Fulfillment:</span>
+                  <span class="summary-value" id="summaryDelivery">Shop Pickup (Free)</span>
+                </li>
+              </ul>
+
+              <!-- Big Total Display -->
+              <div class="summary-total-box">
+                <div class="total-title">Estimated Total</div>
+                <div class="total-amount" id="summaryTotal">₹ 2.00</div>
+              </div>
+
+              <div style="background: #F1F5F9; border-radius: var(--radius-sm); padding: 0.75rem; font-size: 0.8rem; color: var(--text-muted);">
+                <div style="display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.3rem;">
+                  <i class="fa-solid fa-shield-check" style="color: var(--success);"></i>
+                  <strong>Price Guarantee:</strong>
+                </div>
+                Transparent pricing based on actual processed pages and selected finishes. No hidden fees.
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Order Placed Confirmation Modal
+       ========================================================================= -->
+  <div class="modal-overlay" id="orderConfirmModal" role="dialog" aria-modal="true">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fa-solid fa-clipboard-check" style="color: var(--success);"></i>
+          <span>Order Confirmation</span>
+        </h3>
+        <button class="modal-close-btn close-modal-trigger" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <div class="success-badge-icon">
+          <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h2 style="font-size: 1.85rem; margin-bottom: 0.5rem; color: var(--dark);">Order Placed Successfully!</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.75rem;">
+          Your printing request has been received and queued into our production system.
+        </p>
+
+        <!-- Order Summary Pill -->
+        <div style="background: #F8FAFC; border: 1.5px dashed var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.75rem; text-align: left;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span style="color: var(--text-muted); font-size: 0.9rem;">Order ID:</span>
+            <strong id="confirmOrderId" style="font-family: var(--font-heading); color: var(--primary); font-size: 1.05rem;">XRH-20260909-001</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span style="color: var(--text-muted); font-size: 0.9rem;">Service:</span>
+            <strong id="confirmService" style="font-size: 0.9rem;">Xerox / Photocopy</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span style="color: var(--text-muted); font-size: 0.9rem;">Fulfillment:</span>
+            <strong id="confirmDelivery" style="font-size: 0.9rem;">Shop Pickup</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding-top: 0.5rem; border-top: 1px solid var(--border-color);">
+            <span style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">Total Amount:</span>
+            <strong id="confirmAmount" style="color: var(--primary); font-size: 1.2rem;">₹ 10.00</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; flex-direction: column;">
+          <button type="button" class="btn btn-primary btn-block" id="confirmDownloadBillBtn">
+            <i class="fa-solid fa-file-pdf"></i> Download Bill / Invoice (PDF)
+          </button>
+          <a href="track-order.html" class="btn btn-secondary btn-block" id="confirmTrackBtn">
+            <i class="fa-solid fa-location-crosshairs"></i> Track Order Live
+          </a>
+          <a href="index.html" class="btn btn-secondary btn-block">
+            <i class="fa-solid fa-house"></i> Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p>&copy; 2026 XeroxHub. All Rights Reserved.</p>
+        <p><a href="track-order.html" style="color: #94A3B8;">Track Existing Order</a> &bull; <a href="admin.html" style="color: #94A3B8;">Admin Portal</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/order.js"></script>
+</body>
+</html>

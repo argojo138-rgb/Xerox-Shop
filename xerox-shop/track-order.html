@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Order Tracking – XeroxHub</title>
+  <meta name="description" content="Track your Xerox and printing orders in real time using your unique Order ID.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-box"><i class="fa-solid fa-copy"></i></div>
+        <div>Xerox<span class="accent">Hub</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="order.html" class="nav-link">Order Online</a></li>
+          <li><a href="track-order.html" class="nav-link active">Track Order</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="admin.html" class="nav-link"><i class="fa-solid fa-user-shield"></i> Admin</a></li>
+          <li class="mobile-action-btn">
+            <a href="order.html" class="btn btn-primary btn-block">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload Document
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="order.html" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-plus"></i> New Order
+        </a>
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Navigation Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header Banner with Background Image -->
+  <section class="section" style="position: relative; background-image: url('assets/images/order-banner.jpg'); background-size: cover; background-position: center; color: #FFFFFF; padding: 4.5rem 0; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.78) 50%, rgba(30, 41, 59, 0.86) 100%); backdrop-filter: blur(2px);"></div>
+    <div class="container text-center" style="position: relative; z-index: 2; text-align: center;">
+      <div class="section-tag" style="background: rgba(37, 99, 235, 0.3); color: #93C5FD; border: 1px solid rgba(255, 255, 255, 0.2);">
+        <i class="fa-solid fa-location-crosshairs"></i> Real-Time Status
+      </div>
+      <h1 style="color: #FFFFFF; font-size: 2.85rem; margin-bottom: 0.75rem; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Live Order Tracking System</h1>
+      <p style="color: #E2E8F0; max-width: 600px; margin: 0 auto; font-size: 1.15rem; text-shadow: 0 1px 4px rgba(0,0,0,0.4);">
+        Check current processing stage, estimated completion, and print receipts.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tracking Content Area -->
+  <section class="section">
+    <div class="container">
+      <div class="tracking-card">
+        
+        <!-- Search Input Bar -->
+        <form id="trackingSearchForm">
+          <label for="trackingOrderIdInput" class="form-label" style="font-size: 1rem; margin-bottom: 0.5rem;">
+            Enter Your Order ID
+          </label>
+          <div class="tracking-search-bar">
+            <input type="text" id="trackingOrderIdInput" class="form-control" placeholder="e.g. XRH-20260909-001" style="font-size: 1.1rem; text-transform: uppercase;">
+            <button type="submit" class="btn btn-primary" id="trackSearchSubmitBtn">
+              <i class="fa-solid fa-magnifying-glass"></i> Track Order
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Demo Orders Shortcuts -->
+        <div style="margin-bottom: 2.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">Quick Demo Order Lookups:</span>
+          <button type="button" class="btn btn-secondary btn-sm quick-id-pill" data-order-id="XRH-20260909-001">XRH-20260909-001</button>
+          <button type="button" class="btn btn-secondary btn-sm quick-id-pill" data-order-id="XRH-20260909-002">XRH-20260909-002</button>
+          <button type="button" class="btn btn-secondary btn-sm quick-id-pill" data-order-id="XRH-20260909-003">XRH-20260909-003</button>
+        </div>
+
+        <!-- Initial Empty State -->
+        <div id="trackingEmptyState" style="text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+          <i class="fa-solid fa-clipboard-list" style="font-size: 3.5rem; color: #CBD5E1; margin-bottom: 1rem;"></i>
+          <h3 style="color: var(--dark); margin-bottom: 0.5rem;">No Order Loaded</h3>
+          <p>Please enter your unique Order ID above or click one of the quick demo buttons to view status.</p>
+        </div>
+
+        <!-- Not Found State -->
+        <div id="trackingNotFound" style="display: none; text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+          <i class="fa-solid fa-triangle-exclamation" style="font-size: 3.5rem; color: var(--warning); margin-bottom: 1rem;"></i>
+          <h3 style="color: var(--dark); margin-bottom: 0.5rem;">Order Not Found</h3>
+          <p>We couldn't locate any order matching that reference ID. Please check the ID and try again, or contact our support team.</p>
+        </div>
+
+        <!-- Active Tracking Result Card -->
+        <div id="trackingResult" style="display: none;">
+          
+          <!-- Order Header Strip -->
+          <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <span style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Tracking Reference</span>
+              <h2 id="trackDisplayId" style="font-family: var(--font-heading); color: var(--primary); font-size: 1.8rem;">XRH-20260909-001</h2>
+            </div>
+            <div style="text-align: right;">
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Order Placed On</span>
+              <div id="trackCreatedDate" style="font-weight: 600; color: var(--dark);">09 Sep 2026, 02:30 PM</div>
+            </div>
+          </div>
+
+          <!-- Cancelled Alert (Conditional) -->
+          <div id="cancelledAlert" style="display: none; background: var(--danger-light); border: 1px solid var(--danger); border-radius: var(--radius-md); padding: 1rem 1.25rem; align-items: center; gap: 0.75rem; margin-bottom: 2rem; color: var(--danger);">
+            <i class="fa-solid fa-ban" style="font-size: 1.4rem;"></i>
+            <div>
+              <strong>Order Cancelled:</strong> This printing request was cancelled. For inquiries, please contact our help desk.
+            </div>
+          </div>
+
+          <!-- 5-Stage Animated Tracking Timeline -->
+          <div class="tracking-timeline">
+            <div class="timeline-progress-line" id="timelineProgressLine"></div>
+            
+            <!-- Stage 1: Order Received -->
+            <div class="timeline-node" id="nodeStage0">
+              <div class="node-icon"><i class="fa-solid fa-file-invoice"></i></div>
+              <span class="node-label">Order Received</span>
+            </div>
+
+            <!-- Stage 2: Document Processing -->
+            <div class="timeline-node" id="nodeStage1">
+              <div class="node-icon"><i class="fa-solid fa-file-shield"></i></div>
+              <span class="node-label">Document Processing</span>
+            </div>
+
+            <!-- Stage 3: Printing -->
+            <div class="timeline-node" id="nodeStage2">
+              <div class="node-icon"><i class="fa-solid fa-print"></i></div>
+              <span class="node-label">Printing</span>
+            </div>
+
+            <!-- Stage 4: Ready for Pickup -->
+            <div class="timeline-node" id="nodeStage3">
+              <div class="node-icon"><i class="fa-solid fa-box-archive"></i></div>
+              <span class="node-label">Ready for Pickup</span>
+            </div>
+
+            <!-- Stage 5: Completed -->
+            <div class="timeline-node" id="nodeStage4">
+              <div class="node-icon"><i class="fa-solid fa-circle-check"></i></div>
+              <span class="node-label">Completed</span>
+            </div>
+          </div>
+
+          <!-- Detailed Specs Card -->
+          <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; margin-top: 2rem;">
+            <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between;">
+              <span>Document & Production Details</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="printReceiptBtn">
+                <i class="fa-solid fa-print"></i> Print Invoice
+              </button>
+            </h3>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
+              <div>
+                <span style="font-size: 0.85rem; color: var(--text-muted); display: block;">Service</span>
+                <strong id="detailService">Xerox / Photocopy</strong>
+              </div>
+              <div>
+                <span style="font-size: 0.85rem; color: var(--text-muted); display: block;">Document File</span>
+                <strong id="detailFile">file.pdf</strong>
+              </div>
+              <div>
+                <span style="font-size: 0.85rem; color: var(--text-muted); display: block;">Mode & Sides</span>
+                <strong id="detailPrintType">Black & White</strong> (<span id="detailSides">Double Sided</span>)
+              </div>
+              <div>
+                <span style="font-size: 0.85rem; color: var(--text-muted); display: block;">Paper & Copies</span>
+                <span id="detailPaperSize">A4</span> &bull; <strong id="detailCopies">1 copy</strong>
+              </div>
+              <div>
+                <span style="font-size: 0.85rem; color: var(--text-muted); display: block;">Processed Pages</span>
+                <strong id="detailPages">45 pages</strong>
+              </div>
+              <div>
+                <span style="font-size: 0.85rem; color: var(--text-muted); display: block;">Total Paid / Due</span>
+                <strong id="detailTotal" style="color: var(--primary); font-size: 1.2rem;">₹ 270.00</strong>
+              </div>
+            </div>
+
+            <div style="padding-top: 1rem; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+              <div>
+                <span style="color: var(--text-muted);">Customer:</span>
+                <strong id="detailCustomer">Aarav Sharma</strong>
+              </div>
+              <div>
+                <span style="color: var(--text-muted);">Fulfillment Method:</span>
+                <span id="detailDelivery">Shop Pickup (Counter #1)</span>
+              </div>
+              <div id="detailInstructionsRow">
+                <span style="color: var(--text-muted);">Special Instructions:</span>
+                <em id="detailInstructions" style="color: var(--dark);">None</em>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p>&copy; 2026 XeroxHub. All Rights Reserved.</p>
+        <p><a href="order.html" style="color: #94A3B8;">New Order</a> &bull; <a href="contact.html" style="color: #94A3B8;">Help Desk</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>
